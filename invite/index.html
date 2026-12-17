@@ -39,7 +39,16 @@ button.done{background:#2E7D66}
 ol{list-style:none;padding:0;margin:24px 0 0;text-align:left}
 ol li{display:flex;gap:16px;align-items:flex-start;padding:8px 0}
 ol li span.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.store{display:inline-block;margin:24px 0 0}
+.get{display:flex;flex-direction:column;gap:16px;margin:24px 0 0}
+.os{background:var(--surface);border-radius:12px;padding:16px}
+.os-name{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.store{display:inline-block}
+.dl{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.size{font-size:13px;color:var(--muted);margin:8px 0 0}
+.safe{list-style:none;padding:0;margin:16px 0 0;text-align:left;font-size:14px;line-height:1.6}
+.safe li{position:relative;padding:0 0 8px 24px}
+.safe li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:2px solid #2E7D66;border-bottom:2px solid #2E7D66;transform:rotate(-45deg)}
+.safe b{font-weight:700}
 .badge-svg{height:52px;width:auto;display:block}
 .small{font-size:13px;color:var(--muted);margin:16px 0 0}
 footer{margin-top:40px;font-size:13px;color:var(--muted)}
@@ -60,9 +69,12 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
 </div>
 <p class="small" id="no-code" hidden>招待コードは、招待してくれた友達に聞いてね。</p>
 <ol>
-<li><span class="n">1</span><span>App Store で Faview を入れる</span></li>
+<li><span class="n">1</span><span>下のボタンから Faview を入れる</span></li>
 <li><span class="n">2</span><span>はじめる時に、招待コードを貼り付ける</span></li>
 </ol>
+<div class="get" id="get">
+<section class="os" id="ios">
+<p class="os-name">iPhone の人</p>
 <a class="store" href="https://apps.apple.com/jp/app/id6820804638"><svg class="badge-svg" role="img" aria-label="App Store からダウンロード" id="JP" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.85157 40">
   <title>App Store からダウンロード</title>
   <g>
@@ -99,7 +111,18 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
   </g>
 </svg>
 </a>
-<p class="small">Android の人は、招待してくれた友達に聞いてね。</p>
+</section>
+<section class="os" id="android">
+<p class="os-name">Android の人</p>
+<a class="dl" href="../android/faview.apk" download="faview.apk">Android 版をダウンロード</a>
+<p class="size">約78MB・Wi-Fi がおすすめ</p>
+<ul class="safe">
+<li>Faview が作った<b>正式な Android 版</b>です。今は Google Play ではなく、ここから配っています。</li>
+<li>中身は <b>App Store の iPhone 版と同じ</b>です。友達のお気に入りも同じように見られます。</li>
+<li>入れる時に「提供元不明のアプリ」の確認が出たら、許可してから「インストール」を押してください。Google Play 以外から入れる時に出る、いつもの確認です。</li>
+</ul>
+</section>
+</div>
 <footer><span class="logo">faview</span><a href="../index.html">サポート</a><a href="../privacy.html">プライバシー</a><a href="../terms.html">利用規約</a></footer>
 </main>
 <script>
@@ -152,6 +175,7 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
     });
     setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, BURST * 1000 + 200);
   }
+  try { if (/Android/i.test(navigator.userAgent)) { var g = document.getElementById('get'); g.insertBefore(document.getElementById('android'), g.firstChild); } } catch (e) {}
   var raw = '';
   try { raw = new URLSearchParams(location.search).get('c') || ''; } catch (e) {}
   var code = raw.replace(/[\s-]/g, '').toUpperCase();

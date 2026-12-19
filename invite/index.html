@@ -83,7 +83,7 @@ footer p{margin:8px 0 0}
 <body>
 <main>
 <div class="hero" aria-hidden="true"><span class="bubble" style="left:38px;top:6px;background:#FFE8D9"><img src="img/ramen.png" alt="" style="transform:rotate(-8deg)"></span><span class="bubble" style="left:10px;top:72px;background:#F2E7DA"><img src="img/coffee.png" alt="" style="transform:rotate(8deg)"></span><span class="bubble" style="left:78px;top:110px;background:#DDEAFA"><img src="img/books.png" alt="" style="transform:rotate(7deg)"></span><span class="bubble" style="left:256px;top:6px;background:#E2E4F8"><img src="img/movie.png" alt="" style="transform:rotate(6deg)"></span><span class="bubble" style="left:284px;top:72px;background:#EDE4F9"><img src="img/lipstick.png" alt="" style="transform:rotate(-5deg)"></span><span class="bubble" style="left:216px;top:110px;background:#EAF4D8"><img src="img/sushi.png" alt="" style="transform:rotate(6deg)"></span><img class="icon" src="icon.png" alt="" width="96" height="96"></div>
-<p class="invited">友達から、招待が届きました</p>
+<p class="invited" id="invited">友達から、招待が届きました</p>
 <h1>あなたの好きを、<br>集めよう。</h1>
 <p class="lead">Faview は、好きを集めるコレクションアプリ。<br>友達とつながって、みんなの好きを見せ合おう。</p>
 <section class="start" id="code-card" hidden>
@@ -275,6 +275,25 @@ footer p{margin:8px 0 0}
   document.getElementById('code').textContent = code;
   document.getElementById('code-card').hidden = false;
   document.getElementById('code2').textContent = code;
+  (function inviter() {
+    // 招待した人の表示名（SPEC v6.15）。引けない・2.5秒かかる時は「友達から」のまま
+    var API = {"url":"https://bsfedskjjloneswswmuy.supabase.co/rest/v1/rpc/invite_page_name","key":"sb_publishable_d0H4AOZdW2kGi5FTRAZHvg_kGUUnPtw"};
+    var chip = document.getElementById('invited');
+    if (!API || !window.fetch) return;
+    chip.style.visibility = 'hidden';
+    var shown = false;
+    function show(name) {
+      if (shown) return;
+      shown = true;
+      if (typeof name === 'string' && name.trim()) chip.textContent = name.trim() + ' さんから、招待が届きました';
+      chip.style.visibility = '';
+    }
+    var ctl = window.AbortController ? new AbortController() : null;
+    setTimeout(function () { show(null); if (ctl) ctl.abort(); }, 2500);
+    fetch(API.url, { method: 'POST', headers: { apikey: API.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(show, function () { show(null); });
+  })();
   document.getElementById('mini').hidden = false;
   confetti();
   var note = document.getElementById('note');

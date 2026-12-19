@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>プライバシーポリシー | Faview</title>
+<link rel="icon" href="invite/icon.png">
+<link rel="apple-touch-icon" href="invite/icon.png">
 <style>
 :root{--bg:#F6F4EF;--surface:#FFFFFF;--ink:#171717;--muted:#77746D;--line:#E7E2D8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8;font-size:16px}
 main{max-width:680px;margin:0 auto;padding:24px 16px 48px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:24px;letter-spacing:-0.02em;color:var(--ink);text-decoration:none}
-nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-0.02em;color:var(--ink);text-decoration:none}
+.logo img{width:32px;height:32px;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a[aria-current]{color:var(--ink);font-weight:700}
 h1{font-size:24px;margin:24px 0 8px}
 h2{font-size:17px;margin:24px 0 8px}
@@ -23,11 +27,17 @@ a{color:var(--ink)}
 .muted,.date{color:var(--muted);font-size:14px}
 .todo{background:#FFF3D1;padding:0 8px;border-radius:12px}
 footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer a{color:var(--muted)}
+.info{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden;margin:16px 0 24px}
+.info th,.info td{text-align:left;vertical-align:top;padding:16px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.info tr:last-child th,.info tr:last-child td{border-bottom:0}
+.info th{width:104px;padding-right:0;color:var(--muted);font-weight:700;font-size:14px;white-space:nowrap}
+.info .sub{display:block;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <main>
-<header><a class="logo" href="index.html">faview</a><nav><a href="index.html">サポート</a><a href="privacy.html" aria-current="page">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav></header>
+<header><a class="logo" href="index.html"><img src="invite/icon.png" alt="">faview</a><nav><a href="index.html">サポート</a><a href="privacy.html" aria-current="page">プライバシー</a><a href="terms.html">利用規約</a><a href="about.html">運営者情報</a></nav></header>
 <h1>プライバシーポリシー</h1>
 <p class="lead">Faview は、友達どうしでお気に入りを見せ合うアプリです。運営は岩田典幸（個人）です。</p>
 <h2>預かるもの</h2><ul><li>メールアドレス（ログインのため。Apple でサインインした時は Apple から届くアドレス）</li><li>なまえ・ユーザーネーム・アイコン・ひとことの自己紹介</li><li>追加したお気に入り（名前・写真・ひとこと・好き度）</li><li>写真を撮った場所（写真に入っている場所と、アプリのカメラで撮った時の場所。お店を当てるためだけに使います）</li><li>保存・いいね・私も好き・フォローのリクエスト・招待（誰の招待で始めたか）・友達かもの「見送る」と、ホームに出た時・ブロック・報告</li><li>アプリを開いた時刻（使い方をよくするため。180日で消します）</li><li>検索と区画を開いた回数（打った言葉そのものは残しません）</li><li>サーチと地図で開いたカテゴリと押したボタン、名前で追加で探した回数と選んだ物の種類（使い方をよくするため。打った言葉そのものは残しません。180日で消します）</li><li>ストーリーズを見た記録（誰がどのストーリーズを見たか。本人にも相手にも出さず、使い方をよくするためだけに使います。180日で消します）</li><li>お気に入りが見られた記録（誰がどのお気に入りを、いつ、どこで見たか。お気に入りを追加した人には回数と、どこで見られたかだけを出し、誰が見たかは出しません。30日で消します）</li><li>「ご意見を送る」で送ってくれた文と画面の写し</li><li>「今日の質問」に送ってくれた質問と答え（今日の質問は2026年12月14日にやめたので、どこにも出しません。誰が送ったかは、いたずらを止めるためだけに残します）</li><li>お知らせを届けるための宛先</li></ul>
@@ -44,7 +54,7 @@ footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h2>変える時</h2><p>このポリシーを変える時は、アプリでお知らせします。</p>
 <h2>連絡先</h2><p>アプリの「設定」→「ご意見を送る」、またはメール：<a href="mailto:faview.app@gmail.com">faview.app@gmail.com</a></p><p>運営者の住所は、求めがあれば遅れずにお知らせします。</p>
 <p class="date">2026年12月17日</p>
-<footer>Faview ／ 運営：岩田典幸（個人）</footer>
+<footer>© 2026 Faview ／ <a href="about.html">運営者情報</a></footer>
 </main>
 </body>
 </html>

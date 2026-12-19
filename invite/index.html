@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Faview への招待</title>
-<meta name="description" content="招待コードを入れて、友達と「好き」を見せ合おう。">
+<meta name="description" content="あなたの好きを集めよう。Faview は、好きを集めて友達と見せ合うコレクションアプリです。">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6820804638">
 <meta property="og:type" content="website">
@@ -23,59 +23,77 @@
 <link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--bg:#F6F4EF;--surface:#FFFFFF;--ink:#171717;--muted:#77746D;--line:#E7E2D8}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-800.woff2) format('woff2')}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
-main{max-width:440px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));text-align:center}
-.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 32px rgba(30,24,16,.18);display:block;margin:0 auto}
-h1{font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.3;margin:24px 0 8px}
-.lead{color:var(--muted);margin:0}
-.card{background:var(--surface);border-radius:12px;padding:24px 16px 16px;margin:24px 0 0}
+main{max-width:440px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));text-align:center}
+.hero{position:relative;width:342px;height:160px;margin:0 auto;max-width:100%}
+.hero .icon{position:absolute;left:50%;top:40px;width:80px;height:80px;margin-left:-40px;border-radius:18px;box-shadow:0 12px 32px rgba(30,24,16,.18)}
+.bubble{position:absolute;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.bubble img{width:32px;height:32px}
+.invited{display:inline-block;margin:16px 0 0;padding:4px 16px;border-radius:12px;background:var(--surface);font-size:13px;font-weight:700;color:var(--muted)}
+h1{font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin:16px 0 8px}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.how{margin:40px -24px 0;text-align:left}
+.track{position:relative;list-style:none;margin:0;padding:0 calc(50% - 124px);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.cap{display:grid;padding:0 16px;text-align:center}
+.c{grid-area:1/1;opacity:0;transition:opacity .25s}
+.c.on{opacity:1}
+.en1,.en2{margin:0;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;font-weight:800;letter-spacing:-0.04em;line-height:1.02;color:var(--ink)}
+.en1{font-size:30px}
+.en2{font-size:min(48px,12.6vw)}
+.ja2{margin:12px 0 0;font-size:15px;font-weight:800;line-height:1.4;color:var(--muted)}
+.track{margin-top:16px}
+.slide{flex:none;width:248px;scroll-snap-align:center}
+.slide img{width:100%;height:auto;aspect-ratio:480/851;display:block}
+.dots{display:flex;justify-content:center;gap:8px;margin:16px 0 0}
+.dot{appearance:none;border:0;padding:0;width:8px;height:8px;border-radius:4px;background:var(--line);cursor:pointer;flex:none;transition:width .2s,background .2s}
+.dot[aria-current]{width:24px;background:var(--ink)}
+.start{background:var(--surface);border-radius:12px;padding:16px;margin:24px 0 0;text-align:left}
 .label{font-size:13px;color:var(--muted);margin:0}
-.code{font-size:38px;font-weight:800;letter-spacing:.12em;margin:4px 0 16px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
-button{appearance:none;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:16px;height:46px;width:100%;cursor:pointer}
+.code-row{display:flex;align-items:center;gap:16px}
+.code{flex:1;min-width:0;font-size:28px;font-weight:800;letter-spacing:.1em;margin:0;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+button{appearance:none;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;height:44px;padding:0 24px;flex:none;cursor:pointer}
 button.done{background:#2E7D66}
 .note{font-size:13px;color:var(--muted);margin:8px 0 0;min-height:20px}
-ol{list-style:none;padding:0;margin:24px 0 0;text-align:left}
-ol li{display:flex;gap:16px;align-items:flex-start;padding:8px 0}
-ol li span.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.get{display:flex;flex-direction:column;gap:16px;margin:24px 0 0}
-.os{background:var(--surface);border-radius:12px;padding:16px}
-.os-name{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
-.store{display:inline-block}
-.dl{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
-.size{font-size:13px;color:var(--muted);margin:8px 0 0}
-.safe{list-style:none;padding:0;margin:16px 0 0;text-align:left;font-size:14px;line-height:1.6}
-.safe li{position:relative;padding:0 0 8px 24px}
-.safe li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:2px solid #2E7D66;border-bottom:2px solid #2E7D66;transform:rotate(-45deg)}
-.safe b{font-weight:700}
+.quick{margin:16px 0 0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.quick a{text-decoration:none}
+.quick .ios{display:block}
+.again{margin:40px 0 0}
+.mini{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 16px}
+.mini-label{font-size:13px;color:var(--muted);flex:none}
+.mini-code{flex:1;min-width:0;text-align:left;font-weight:800;font-size:20px;letter-spacing:.1em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+.mini button{height:40px;padding:0 16px;font-size:14px}
+.droid{display:flex;align-items:center;gap:8px;height:52px;padding:0 16px 0 12px;border-radius:9px;background:#000;border:1px solid #A6A6A6;color:#fff;text-align:left}
+.droid svg{width:26px;height:26px;flex:none}
+.droid span{display:flex;flex-direction:column;line-height:1.1}
+.droid b{font-size:20px;font-weight:600;letter-spacing:-0.01em}
+.droid small{font-size:10px;font-weight:600;order:2}
 .badge-svg{height:52px;width:auto;display:block}
-.small{font-size:13px;color:var(--muted);margin:16px 0 0}
-footer{margin-top:40px;font-size:13px;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none;margin:0 8px}
-.logo{font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.small{font-size:13px;color:var(--muted);margin:24px 0 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}
+footer a{color:var(--muted);text-decoration:none}
+footer p{margin:8px 0 0}
 </style>
 </head>
 <body>
 <main>
-<img class="icon" src="icon.png" alt="Faview のアイコン" width="104" height="104">
-<h1>Faview に招待されました</h1>
-<p class="lead">好きなものを、友達と見せ合うアプリです。</p>
-<div class="card" id="code-card" hidden>
+<div class="hero" aria-hidden="true"><span class="bubble" style="left:38px;top:6px;background:#FFE8D9"><img src="img/ramen.png" alt="" style="transform:rotate(-8deg)"></span><span class="bubble" style="left:10px;top:72px;background:#F2E7DA"><img src="img/coffee.png" alt="" style="transform:rotate(8deg)"></span><span class="bubble" style="left:78px;top:110px;background:#DDEAFA"><img src="img/books.png" alt="" style="transform:rotate(7deg)"></span><span class="bubble" style="left:256px;top:6px;background:#E2E4F8"><img src="img/movie.png" alt="" style="transform:rotate(6deg)"></span><span class="bubble" style="left:284px;top:72px;background:#EDE4F9"><img src="img/lipstick.png" alt="" style="transform:rotate(-5deg)"></span><span class="bubble" style="left:216px;top:110px;background:#EAF4D8"><img src="img/sushi.png" alt="" style="transform:rotate(6deg)"></span><img class="icon" src="icon.png" alt="" width="96" height="96"></div>
+<p class="invited">友達から、招待が届きました</p>
+<h1>あなたの好きを、<br>集めよう。</h1>
+<p class="lead">Faview は、好きを集めるコレクションアプリ。<br>友達とつながって、みんなの好きを見せ合おう。</p>
+<section class="start" id="code-card" hidden>
 <p class="label">招待コード</p>
-<p class="code" id="code"></p>
-<button type="button" id="copy">コードをコピー</button>
-<p class="note" id="note" aria-live="polite"></p>
-</div>
+<div class="code-row"><p class="code" id="code"></p><button type="button" id="copy">コピー</button></div>
+<p class="note" id="note" aria-live="polite">アプリを入れて、はじめる時に貼り付けてね</p>
+</section>
 <p class="small" id="no-code" hidden>招待コードは、招待してくれた友達に聞いてね。</p>
-<ol>
-<li><span class="n">1</span><span>下のボタンから Faview を入れる</span></li>
-<li><span class="n">2</span><span>はじめる時に、招待コードを貼り付ける</span></li>
-</ol>
-<div class="get" id="get">
-<section class="os" id="ios">
-<p class="os-name">iPhone の人</p>
-<a class="store" href="https://apps.apple.com/jp/app/id6820804638"><svg class="badge-svg" role="img" aria-label="App Store からダウンロード" id="JP" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.85157 40">
+<div class="quick" id="quick">
+<a class="ios" href="https://apps.apple.com/jp/app/id6820804638"><svg class="badge-svg" role="img" aria-label="App Store からダウンロード" id="JP" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.85157 40">
   <title>App Store からダウンロード</title>
   <g>
     <g>
@@ -111,19 +129,64 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
   </g>
 </svg>
 </a>
-</section>
-<section class="os" id="android">
-<p class="os-name">Android の人</p>
-<a class="dl" href="../android/faview.apk" download="faview.apk">Android 版をダウンロード</a>
-<p class="size">約80MB・Wi-Fi がおすすめ</p>
-<ul class="safe">
-<li>Faview が作った<b>正式な Android 版</b>です。今は Google Play ではなく、ここから配っています。</li>
-<li>中身は <b>App Store の iPhone 版と同じ</b>です。友達のお気に入りも同じように見られます。</li>
-<li>入れる時に「提供元不明のアプリ」の確認が出たら、許可してから「インストール」を押してください。Google Play 以外から入れる時に出る、いつもの確認です。</li>
-</ul>
-</section>
+<a class="droid" href="../android/faview.apk" download="faview.apk" aria-label="Android 版をダウンロード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span><b>Android</b><small>版をダウンロード</small></span></a>
 </div>
-<footer><span class="logo">faview</span><a href="../index.html">サポート</a><a href="../privacy.html">プライバシー</a><a href="../terms.html">利用規約</a></footer>
+<section class="how" aria-label="楽しみ方">
+<div class="cap" id="cap"><div class="c on"><p class="en1">Share</p><p class="en2">Real Faves.</p><p class="ja2">本当のお気に入りを、シェアしよう。</p></div><div class="c"><p class="en1">No PR.</p><p class="en2">Tried &amp; Loved.</p><p class="ja2">自分で試して、好きになったものだけ。</p></div><div class="c"><p class="en1">See your</p><p class="en2">friends’ faves.</p><p class="ja2">友達のお気に入りを見よう。</p></div><div class="c"><p class="en1">Celebrate</p><p class="en2">Same Faves.</p><p class="ja2">好きが重なった瞬間を、お祝いしよう。</p></div></div>
+<ul class="track" id="track">
+<li class="slide"><img src="img/shot01.jpg" alt="" width="248" height="440"></li>
+<li class="slide"><img src="img/shot02.jpg" alt="" width="248" height="440" loading="lazy"></li>
+<li class="slide"><img src="img/shot03.jpg" alt="" width="248" height="440" loading="lazy"></li>
+<li class="slide"><img src="img/shot04.jpg" alt="" width="248" height="440" loading="lazy"></li>
+</ul>
+<div class="dots" id="dots"><button type="button" class="dot" aria-label="1枚目" aria-current="true"></button><button type="button" class="dot" aria-label="2枚目"></button><button type="button" class="dot" aria-label="3枚目"></button><button type="button" class="dot" aria-label="4枚目"></button></div>
+</section>
+<section class="again" aria-label="アプリを入れる">
+<div class="mini" id="mini" hidden><span class="mini-label">招待コード</span><span class="mini-code" id="code2"></span><button type="button" id="copy2">コピー</button></div>
+<div class="quick" id="quick2">
+<a class="ios" href="https://apps.apple.com/jp/app/id6820804638"><svg class="badge-svg" role="img" aria-label="App Store からダウンロード" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.85157 40">
+  <title>App Store からダウンロード</title>
+  <g>
+    <g>
+      <path d="M99.32227,0H9.53468c-.3667,0-.729,0-1.09473.002-.30615.002-.60986.00781-.91895.0127A13.21476,13.21476,0,0,0,5.5171.19141a6.66509,6.66509,0,0,0-1.90088.627A6.43779,6.43779,0,0,0,1.99757,1.99707,6.25844,6.25844,0,0,0,.81935,3.61816a6.60119,6.60119,0,0,0-.625,1.90332,12.993,12.993,0,0,0-.1792,2.002C.00587,7.83008.00489,8.1377,0,8.44434V31.5586c.00489.3105.00587.6113.01515.9219a12.99232,12.99232,0,0,0,.1792,2.0019,6.58756,6.58756,0,0,0,.625,1.9043A6.20778,6.20778,0,0,0,1.99757,38.001a6.27445,6.27445,0,0,0,1.61865,1.1787,6.70082,6.70082,0,0,0,1.90088.6308,13.45514,13.45514,0,0,0,2.0039.1768c.30909.0068.6128.0107.91895.0107C8.80567,40,9.168,40,9.53468,40H99.32227c.3594,0,.7246,0,1.084-.002.3047,0,.6172-.0039.9219-.0107a13.279,13.279,0,0,0,2-.1768,6.80432,6.80432,0,0,0,1.9082-.6308,6.27742,6.27742,0,0,0,1.6172-1.1787,6.39482,6.39482,0,0,0,1.1816-1.6143,6.60413,6.60413,0,0,0,.6191-1.9043,13.50643,13.50643,0,0,0,.1856-2.0019c.0039-.3106.0039-.6114.0039-.9219.0078-.3633.0078-.7246.0078-1.0938V9.53613c0-.36621,0-.72949-.0078-1.09179,0-.30664,0-.61426-.0039-.9209a13.5071,13.5071,0,0,0-.1856-2.002,6.6177,6.6177,0,0,0-.6191-1.90332,6.46619,6.46619,0,0,0-2.7988-2.7998,6.76754,6.76754,0,0,0-1.9082-.627,13.04394,13.04394,0,0,0-2-.17676c-.3047-.00488-.6172-.01074-.9219-.01269C100.04687,0,99.68167,0,99.32227,0Z" style="fill: #a6a6a6"/>
+      <path d="M8.44483,39.125c-.30468,0-.602-.0039-.90429-.0107a12.68714,12.68714,0,0,1-1.86914-.1631,5.88381,5.88381,0,0,1-1.65674-.5479,5.40573,5.40573,0,0,1-1.397-1.0166,5.32082,5.32082,0,0,1-1.02051-1.3965,5.72186,5.72186,0,0,1-.543-1.6572,12.41351,12.41351,0,0,1-.1665-1.875c-.00634-.2109-.01464-.9131-.01464-.9131V8.44434S.88185,7.75293.8877,7.5498a12.37039,12.37039,0,0,1,.16553-1.87207,5.7555,5.7555,0,0,1,.54346-1.6621A5.37349,5.37349,0,0,1,2.61183,2.61768,5.56543,5.56543,0,0,1,4.01417,1.59521a5.82309,5.82309,0,0,1,1.65332-.54394A12.58589,12.58589,0,0,1,7.543.88721L8.44532.875h91.956l.9131.0127a12.38493,12.38493,0,0,1,1.8584.16259,5.93833,5.93833,0,0,1,1.6709.54785,5.59374,5.59374,0,0,1,2.415,2.41993A5.76267,5.76267,0,0,1,107.794,5.667a12.995,12.995,0,0,1,.1738,1.88721c.0029.2832.0029.5874.0029.89014.0079.375.0079.73193.0079,1.09179V30.4648c0,.3633,0,.7178-.0079,1.0752,0,.3252,0,.6231-.0039.9297a12.73126,12.73126,0,0,1-.1709,1.8535,5.739,5.739,0,0,1-.54,1.67,5.48029,5.48029,0,0,1-1.0156,1.3857,5.4129,5.4129,0,0,1-1.3994,1.0225,5.86168,5.86168,0,0,1-1.668.5498,12.54218,12.54218,0,0,1-1.8692.1631c-.2929.0068-.5996.0107-.8974.0107l-1.084.002Z"/>
+    </g>
+    <g>
+      <path d="M41.16742,16.55462H37.11585l-.973,2.873H34.42678L38.26437,8.79837h1.783l3.83759,10.62922H42.13957Zm-3.632-1.32573H40.747l-1.58318-4.66261h-.0443Z" style="fill: #fff"/>
+      <path d="M52.1728,15.55322c0,2.40821-1.28895,3.95545-3.23407,3.95545a2.62719,2.62719,0,0,1-2.4383-1.35582h-.03678v3.83842H44.87294V11.678h1.53972V12.967h.02926a2.749,2.749,0,0,1,2.46756-1.37C50.87633,11.59694,52.1728,13.1517,52.1728,15.55322Zm-1.635,0c0-1.569-.81082-2.60046-2.04794-2.60046-1.21539,0-2.03289,1.05323-2.03289,2.60046,0,1.56145.8175,2.60715,2.03289,2.60715C49.727,18.16037,50.53779,17.1364,50.53779,15.55322Z" style="fill: #fff"/>
+      <path d="M60.70267,15.55322c0,2.40821-1.28937,3.95545-3.23449,3.95545a2.62719,2.62719,0,0,1-2.4383-1.35582H54.9931v3.83842H53.4024V11.678h1.53972V12.967h.02926a2.749,2.749,0,0,1,2.46756-1.37C59.40578,11.59694,60.70267,13.1517,60.70267,15.55322Zm-1.63543,0c0-1.569-.81082-2.60046-2.04794-2.60046-1.21539,0-2.03289,1.05323-2.03289,2.60046,0,1.56145.8175,2.60715,2.03289,2.60715C58.25643,18.16037,59.06725,17.1364,59.06725,15.55322Z" style="fill: #fff"/>
+      <path d="M66.3391,16.466c.11786,1.05406,1.14183,1.74618,2.54112,1.74618,1.34077,0,2.30539-.69212,2.30539-1.64253,0-.825-.58178-1.319-1.95933-1.65758l-1.37755-.33185c-1.95181-.47144-2.85792-1.38424-2.85792-2.86544,0-1.834,1.59823-3.09364,3.86684-3.09364,2.24688,0,3.7866,1.25969,3.83842,3.09364H71.09032c-.09613-1.06075-.973-1.701-2.2544-1.701s-2.15828.64782-2.15828,1.59071c0,.75147.56,1.19366,1.93008,1.53219l1.17109.28755c2.18085.51575,3.08612,1.39176,3.08612,2.94652,0,1.98859-1.58318,3.23407-4.10257,3.23407-2.35722,0-3.94876-1.21623-4.05158-3.13878Z" style="fill: #fff"/>
+      <path d="M76.29961,9.84407v1.834h1.47368v1.25969H76.29961V17.21c0,.6637.29507.973.94289.973a4.971,4.971,0,0,0,.52327-.03678v1.25217a4.36838,4.36838,0,0,1-.88354.07356c-1.569,0-2.18085-.5893-2.18085-2.09224V12.93771H73.5746V11.678h1.12678v-1.834Z" style="fill: #fff"/>
+      <path d="M78.6259,15.55322c0-2.4383,1.43607-3.97049,3.67542-3.97049,2.24688,0,3.67626,1.53219,3.67626,3.97049,0,2.445-1.42185,3.97049-3.67626,3.97049C80.04776,19.52372,78.6259,17.99821,78.6259,15.55322Zm5.73089,0c0-1.67262-.76651-2.65981-2.05546-2.65981s-2.05546.99471-2.05546,2.65981c0,1.67931.76651,2.659,2.05546,2.659S84.35679,17.23253,84.35679,15.55322Z" style="fill: #fff"/>
+      <path d="M87.2891,11.678h1.51715v1.319H88.843a1.84835,1.84835,0,0,1,1.864-1.40012,2.4533,2.4533,0,0,1,.545.05935v1.48789a2.22372,2.22372,0,0,0-.71469-.09613,1.6029,1.6029,0,0,0-1.65758,1.783v4.59658H87.2891Z" style="fill: #fff"/>
+      <path d="M98.5862,17.15145a3.11011,3.11011,0,0,1-3.33689,2.37227c-2.2544,0-3.65369-1.51046-3.65369-3.93372,0-2.43078,1.40681-4.00727,3.58682-4.00727,2.14407,0,3.49236,1.47284,3.49236,3.82254v.545H93.20138v.09613a2.01837,2.01837,0,0,0,2.08472,2.19506,1.75329,1.75329,0,0,0,1.78965-1.09Zm-5.3773-2.31292h3.87437a1.86367,1.86367,0,0,0-1.90082-1.96686A1.96188,1.96188,0,0,0,93.2089,14.83853Z" style="fill: #fff"/>
+    </g>
+    <g>
+      <path d="M36.43654,30.81152l.06592-.81934a3.13245,3.13245,0,0,0,.95068.15137c.292,0,.40479-.02832.54639-.22656a4.56512,4.56512,0,0,0,.43262-2.31543c0-.84766-.26318-1.09277-.93164-1.09277-.15088,0-.32031.00977-.50879.01953a13.72712,13.72712,0,0,1-1.76953,4.123l-.78174-.42383a11.0714,11.0714,0,0,0,1.64746-3.61523,13.67658,13.67658,0,0,0-1.53418.25488l-.16943-.8291c.57422-.10352,1.26123-.19727,1.90137-.25391a17.609,17.609,0,0,0,.292-1.89258l.92285.10352c-.085.57422-.18848,1.14941-.32031,1.71387h.36719c1.1958,0,1.77.59277,1.77,1.85449a5.83361,5.83361,0,0,1-.5459,2.7959,1.1565,1.1565,0,0,1-1.12988.60254A5.18145,5.18145,0,0,1,36.43654,30.81152Zm3.03125-5.07422.6875-.46191a5.29872,5.29872,0,0,1,1.60986,3.48438l-.90381.14063A4.39851,4.39851,0,0,0,39.46779,25.7373Z" style="fill: #fff"/>
+      <path d="M44.88674,30.94336l-.188-.84766c.23535.01953.5459.02832.73438.02832,1.86377,0,2.56982-.52637,2.56982-1.30859,0-.62109-.40479-.97852-1.30859-.97852a4.03864,4.03864,0,0,0-2.57959,1.26172l-.7251-.32031A5.5238,5.5238,0,0,1,44.19,25.248l.83789.27246a3.6874,3.6874,0,0,0-.71533,2.44824,4.81661,4.81661,0,0,1,2.57031-.876c1.26172,0,2.043.64941,2.043,1.7041,0,1.33691-1.05469,2.15625-3.58691,2.15625C45.21633,30.95313,45.03762,30.94336,44.88674,30.94336Zm-.87549-6.251.23535-.8291a25.88517,25.88517,0,0,1,3.7002.84766l-.22607.81934A21.14206,21.14206,0,0,0,44.01125,24.69238Z" style="fill: #fff"/>
+      <path d="M51.65236,30.29395a5.94767,5.94767,0,0,0,2.53223-1.63867,10.69472,10.69472,0,0,0-1.76025-1.18555l.51758-.64941a11.44509,11.44509,0,0,1,1.78857,1.12891,5.95376,5.95376,0,0,0,.92285-2.1748H53.25246a9.70214,9.70214,0,0,1-2.05225,2.36328l-.6875-.59277a8.92365,8.92365,0,0,0,2.61768-3.59668l.90381.2168c-.10352.26367-.207.53613-.32959.791h2.335l.66846.31055a7.141,7.141,0,0,1-4.50977,5.76172ZM55.625,23.72266l.52734-.25488a5.67722,5.67722,0,0,1,.66846,1.1582l-.59326.27344A5.13466,5.13466,0,0,0,55.625,23.72266Zm1.17676-.09473.53662-.25391a6.35614,6.35614,0,0,1,.6875,1.18652l-.59326.25391A5.1684,5.1684,0,0,0,56.80178,23.62793Z" style="fill: #fff"/>
+      <path d="M60.92141,30.99023l-.48-.7627a3.94382,3.94382,0,0,0,3.314-4.15137h-3.9541v1.89258h-.95117V25.27539H61.2134V23.8916h.95068v1.38379h1.76074l.86621.24512C64.67775,28.19434,63.78371,30.2373,60.92141,30.99023Z" style="fill: #fff"/>
+      <path d="M66.62258,25.3418l.52734-.77246a11.68341,11.68341,0,0,1,2.31543,1.40332l-.60254.80957A11.0534,11.0534,0,0,0,66.62258,25.3418Zm.17871,4.6416a7.31748,7.31748,0,0,0,5.43262-3.917l.62109.69727a7.96352,7.96352,0,0,1-5.69531,4.09473Z" style="fill: #fff"/>
+      <path d="M80.57082,30.43555H74.64895V24.833h5.92188Zm-4.98926-4.73633v3.87012h4.04785V25.69922Z" style="fill: #fff"/>
+      <path d="M89.04934,27.9209H82.39309v-.96h6.65625Z" style="fill: #fff"/>
+      <path d="M91.314,23.91992h.93164v2.41016a29.013,29.013,0,0,1,3.59668,1.79883L95.315,28.957a22.724,22.724,0,0,0-3.06934-1.64746v3.63379H91.314Zm2.21191.50879.55566-.26367a6.19409,6.19409,0,0,1,.66895,1.28027l-.6123.27344A5.5162,5.5162,0,0,0,93.5259,24.42871Zm1.07324-.40527.56543-.26367A6.10514,6.10514,0,0,1,95.87063,25.04l-.6123.27344A6.12723,6.12723,0,0,0,94.59914,24.02344Z" style="fill: #fff"/>
+    </g>
+    <g data-name="&lt;Group&gt;">
+      <g data-name="&lt;Group&gt;">
+        <path data-name="&lt;Path&gt;" d="M24.76888,20.30068a4.94881,4.94881,0,0,1,2.35656-4.15206,5.06566,5.06566,0,0,0-3.99116-2.15768c-1.67924-.17626-3.30719,1.00483-4.1629,1.00483-.87227,0-2.18977-.98733-3.6085-.95814a5.31529,5.31529,0,0,0-4.47292,2.72787c-1.934,3.34842-.49141,8.26947,1.3612,10.97608.9269,1.32535,2.01018,2.8058,3.42763,2.7533,1.38706-.05753,1.9051-.88448,3.5794-.88448,1.65876,0,2.14479.88448,3.591.8511,1.48838-.02416,2.42613-1.33124,3.32051-2.66914a10.962,10.962,0,0,0,1.51842-3.09251A4.78205,4.78205,0,0,1,24.76888,20.30068Z" style="fill: #fff"/>
+        <path data-name="&lt;Path&gt;" d="M22.03725,12.21089a4.87248,4.87248,0,0,0,1.11452-3.49062,4.95746,4.95746,0,0,0-3.20758,1.65961,4.63634,4.63634,0,0,0-1.14371,3.36139A4.09905,4.09905,0,0,0,22.03725,12.21089Z" style="fill: #fff"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</a>
+<a class="droid" href="../android/faview.apk" download="faview.apk" aria-label="Android 版をダウンロード"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span><b>Android</b><small>版をダウンロード</small></span></a>
+</div>
+</section>
+<footer>
+<nav><a href="../index.html">サポート</a><a href="../privacy.html">プライバシー</a><a href="../terms.html">利用規約</a><a href="../about.html">運営者情報</a></nav>
+<p>© 2026 Faview</p>
+</footer>
 </main>
 <script>
 (function () {
@@ -175,34 +238,67 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
     });
     setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, BURST * 1000 + 200);
   }
-  try { if (/Android/i.test(navigator.userAgent)) { var g = document.getElementById('get'); g.insertBefore(document.getElementById('android'), g.firstChild); } } catch (e) {}
+  (function slides() {
+    var track = document.getElementById('track');
+    var dots = [].slice.call(document.querySelectorAll('#dots .dot'));
+    if (!track || !dots.length) return;
+    var items = [].slice.call(track.children);
+    function current() {
+      var best = 0, min = Infinity;
+      var mid = track.scrollLeft + track.clientWidth / 2;
+      items.forEach(function (el, i) { var d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < min) { min = d; best = i; } });
+      return best;
+    }
+    var caps = [].slice.call(document.querySelectorAll('#cap .c'));
+    var idx = 0;
+    function setOn(c) { idx = c; dots.forEach(function (d, i) { if (i === c) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); caps.forEach(function (el, i) { el.classList.toggle('on', i === c); }); }
+    function mark() { setOn(current()); }
+    function go(i) { setOn(i); track.scrollTo({ left: items[i].offsetLeft - (track.clientWidth - items[i].offsetWidth) / 2, behavior: 'smooth' }); }
+    var t = null;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { hold(); go(i); }); });
+    var reduce = false;
+    try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    var timer = null, resume = null;
+    function start() { stop(); timer = setInterval(function () { if (document.hidden) return; go((idx + 1) % items.length); }, 3500); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function hold() { stop(); clearTimeout(resume); resume = setTimeout(start, 8000); }
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { track.addEventListener(ev, hold, { passive: true }); });
+    start();
+  })();
+  try { if (/Android/i.test(navigator.userAgent)) { ['quick', 'quick2'].forEach(function (id) { var q = document.getElementById(id); q.insertBefore(q.querySelector('.droid'), q.firstChild); }); } } catch (e) {}
   var raw = '';
   try { raw = new URLSearchParams(location.search).get('c') || ''; } catch (e) {}
   var code = raw.replace(/[\s-]/g, '').toUpperCase();
   if (!/^[A-Z0-9]{8}$/.test(code)) { document.getElementById('no-code').hidden = false; return; }
   document.getElementById('code').textContent = code;
   document.getElementById('code-card').hidden = false;
+  document.getElementById('code2').textContent = code;
+  document.getElementById('mini').hidden = false;
   confetti();
-  var btn = document.getElementById('copy');
   var note = document.getElementById('note');
   function selectCode() {
     try { var r = document.createRange(); r.selectNodeContents(document.getElementById('code')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
   }
-  function done() {
+  function done(btn) {
     btn.textContent = 'コピーしました';
     btn.classList.add('done');
-    note.textContent = 'アプリで、はじめる時に貼り付けてね';
-    setTimeout(function () { btn.textContent = 'コードをコピー'; btn.classList.remove('done'); }, 2500);
+    note.textContent = 'アプリを入れて、はじめる時に貼り付けてね';
+    setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('done'); }, 2500);
   }
-  function fallback() {
+  function fallback(btn) {
     selectCode();
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) {}
-    if (ok) done(); else note.textContent = 'コードを長押ししてコピーしてね';
+    if (ok) done(btn); else note.textContent = 'コードを長押ししてコピーしてね';
   }
-  btn.addEventListener('click', function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback);
-    else fallback();
+  ['copy', 'copy2'].forEach(function (id) {
+    var btn = document.getElementById(id);
+    btn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { done(btn); }, function () { fallback(btn); });
+      else fallback(btn);
+    });
   });
 })();
 </script>

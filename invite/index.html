@@ -34,7 +34,7 @@ main{max-width:440px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0
 .bubble{position:absolute;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .bubble img{width:32px;height:32px}
 .invited{display:inline-block;margin:16px 0 0;padding:4px 16px;border-radius:12px;background:var(--surface);font-size:13px;font-weight:700;color:var(--muted)}
-h1{font-size:min(34px,calc((100vw - 48px) / 10.6));font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin:16px 0 8px}
+h1{white-space:pre-line;overflow-wrap:anywhere;font-size:min(34px,calc((100vw - 48px) / 10.6));font-weight:800;letter-spacing:-0.02em;line-height:1.25;margin:16px 0 8px}
 .lead{color:var(--muted);margin:0;font-size:15px}
 .lead span{display:inline-block}
 .how{margin:40px -24px 0;text-align:left}
@@ -63,6 +63,12 @@ button.done{background:#2E7D66}
 .quick{margin:16px 0 0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .quick a{text-decoration:none}
 .quick .ios{display:block}
+.steps{display:grid;gap:16px;background:var(--surface);border-radius:12px;padding:24px 16px;margin:24px 0 0}
+.steps h2{font-size:17px;line-height:1.4;margin:0}
+.steps .quick{margin:8px 0 0}
+.steps hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
+.open{display:grid;place-items:center;height:56px;margin:8px 0 0;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.steps .note{min-height:0}
 .again{margin:40px 0 0}
 .mini{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:12px;padding:8px 8px 8px 16px;margin:0 0 16px}
 .mini-label{font-size:13px;color:var(--muted);flex:none}
@@ -85,8 +91,14 @@ footer p{margin:8px 0 0}
 <main>
 <div class="hero" aria-hidden="true"><span class="bubble" style="left:38px;top:6px;background:#FFE8D9"><img src="img/ramen.png" alt="" style="transform:rotate(-8deg)"></span><span class="bubble" style="left:10px;top:72px;background:#F2E7DA"><img src="img/coffee.png" alt="" style="transform:rotate(8deg)"></span><span class="bubble" style="left:78px;top:110px;background:#DDEAFA"><img src="img/books.png" alt="" style="transform:rotate(7deg)"></span><span class="bubble" style="left:256px;top:6px;background:#E2E4F8"><img src="img/movie.png" alt="" style="transform:rotate(6deg)"></span><span class="bubble" style="left:284px;top:72px;background:#EDE4F9"><img src="img/lipstick.png" alt="" style="transform:rotate(-5deg)"></span><span class="bubble" style="left:216px;top:110px;background:#EAF4D8"><img src="img/sushi.png" alt="" style="transform:rotate(6deg)"></span><img class="icon" src="icon.png" alt="" width="96" height="96"></div>
 <p class="invited" id="invited">友達から、招待が届きました</p>
-<h1>好きに出会った感動を<br>シェアしよう</h1>
-<p class="lead"><span>faview は、</span><span>リピートしたいと感じるほど</span><span>好きなモノに出会った感動を</span><span>シェアする場所。</span></p>
+<h1 id="title">好きに出会った感動を<br>シェアしよう</h1>
+<p class="lead" id="lead"><span>faview は、</span><span>リピートしたいと感じるほど</span><span>好きなモノに出会った感動を</span><span>シェアする場所。</span></p>
+<section class="steps" id="group" hidden>
+<div id="get"><h2>① アプリを入れる</h2></div>
+<hr>
+<div><h2>② 入れたら、ここを押す</h2><a class="open" id="open" href="#">アプリを開いて入る</a>
+<p class="note" id="open-note" aria-live="polite">もうアプリがある人は、② だけでOK</p></div>
+</section>
 <section class="start" id="code-card" hidden>
 <p class="label">招待コード</p>
 <div class="code-row"><p class="code" id="code"></p><button type="button" id="copy">コピー</button></div>
@@ -276,6 +288,41 @@ footer p{margin:8px 0 0}
   document.getElementById('code').textContent = code;
   document.getElementById('code-card').hidden = false;
   document.getElementById('code2').textContent = code;
+  var isGroup = false;
+  try { isGroup = new URLSearchParams(location.search).get('g') === '1'; } catch (e) {}
+  if (isGroup) group();
+  function group() {
+    // グループの招待（SPEC v7.72）：① 入れる（押すとコードもコピー）→ ② アプリを開く
+    var $ = function (id) { return document.getElementById(id); };
+    $('title').textContent = 'みんなで Faview を\nはじめよう';
+    $('lead').textContent = '入ると、みんなとすぐ友達になれるよ。';
+    $('get').appendChild($('quick'));
+    $('group').hidden = false;
+    var open = $('open');
+    open.href = 'faview://group?c=' + code;
+    open.addEventListener('click', function () {
+      setTimeout(function () { if (!document.hidden) $('open-note').textContent = '開かない時は、先に ① でアプリを入れてね'; }, 2000);
+    });
+    document.querySelectorAll('.quick a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        try { navigator.clipboard.writeText(code).catch(function () {}); } catch (e) {}
+        $('open-note').textContent = 'アプリを入れたら、このページに戻って ② を押してね';
+      });
+    });
+    var API = {"url":"https://bsfedskjjloneswswmuy.supabase.co/rest/v1/rpc/invite_group_preview","key":"sb_publishable_d0H4AOZdW2kGi5FTRAZHvg_kGUUnPtw"};
+    if (!API || !window.fetch) return;
+    fetch(API.url, { method: 'POST', headers: { apikey: API.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: code }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v) return;
+        if (v.status === 'ok') { $('title').textContent = '「' + v.name + '」で\nはじめよう'; return; }
+        $('title').textContent = v.status === 'full' ? 'このグループは、\nもういっぱいです' : 'この招待は、\nもう使えません';
+        $('lead').textContent = '招待してくれた友達に聞いてみてね。';
+        $('group').hidden = true;
+        $('code-card').hidden = true;
+        $('mini').hidden = true;
+      }, function () {});
+  }
   (function inviter() {
     // 招待した人の表示名（SPEC v6.15）。引けない・2.5秒かかる時は「友達から」のまま
     var API = {"url":"https://bsfedskjjloneswswmuy.supabase.co/rest/v1/rpc/invite_page_name","key":"sb_publishable_d0H4AOZdW2kGi5FTRAZHvg_kGUUnPtw"};
@@ -295,7 +342,7 @@ footer p{margin:8px 0 0}
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(show, function () { show(null); });
   })();
-  document.getElementById('mini').hidden = false;
+  if (!isGroup) document.getElementById('mini').hidden = false;
   confetti();
   var note = document.getElementById('note');
   function selectCode() {

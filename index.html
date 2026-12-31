@@ -20,25 +20,33 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:#F5F4EF;color:#171717;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px 24px}
-.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:48px;line-height:1;letter-spacing:-0.03em;margin:0}
-.yomi{margin:8px 0 0;font-size:12px;color:#77746D}
-h1{margin:24px 0 0;font-size:20px;line-height:1.6;font-weight:700}
-.shot{display:block;width:min(64vw,280px);height:auto;margin:24px 0 0}
-.store{display:inline-block;margin:24px 0 0;padding:16px 48px;border-radius:12px;background:#171717;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
-.note{margin:16px 0 0;font-size:13px;color:#77746D}
+main{min-height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;padding:24px 24px 24px}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:24px;line-height:1;letter-spacing:-0.03em;margin:0}
+.logo small{margin-left:8px;font-family:inherit;font-size:11px;font-weight:400;letter-spacing:0;color:#77746D}
+h1{margin:48px 0 0;font-size:40px;line-height:1.25;font-weight:800;letter-spacing:-0.02em}
+.points{list-style:none;margin:24px 0 0;padding:0;font-size:21px;line-height:1.5;font-weight:700}
+.points li{display:flex;gap:8px;margin:0 0 8px}
+.lead{margin:16px 0 0;font-size:14px;line-height:1.8;color:#57534E}
+.store{display:block;margin:24px 0 0;padding:16px 24px;border-radius:12px;background:#171717;color:#fff;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
+.note{margin:8px 0 0;font-size:13px;color:#77746D;text-align:center}
+.shot{display:block;width:min(72vw,300px);height:auto;margin:24px auto 0}
 footer{margin-top:auto;padding-top:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:13px}
 footer a{color:#77746D;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
-<p class="logo">faview</p>
-<p class="yomi">フェイビュー</p>
-<h1>お気に入りの、モノやお店を共有。</h1>
-<img class="shot" src="invite/img/shot03.jpg" alt="友達のお気に入りが並ぶ、Faview のホームの画面" width="480" height="851">
+<p class="logo">faview<small>フェイビュー</small></p>
+<h1>お気に入りの、<br>モノやお店を共有。</h1>
+<ul class="points">
+<li><span aria-hidden="true">😍</span>主役は人じゃなくて、モノ</li>
+<li><span aria-hidden="true">🗺️</span>みんなの好きが、ひとつの地図に</li>
+<li><span aria-hidden="true">🎧</span>友達の好きを、その場で試せる</li>
+</ul>
+<p class="lead">知らない人の星5より、友達の「好き」。リピートしたいほど好きなお店やモノを、撮るか名前を打つだけで、友達とシェアしよう。</p>
 <a class="store" href="https://apps.apple.com/jp/app/id6820804638">App Store で見る</a>
 <p class="note">いまは招待制です。</p>
+<img class="shot" src="invite/img/shot03.jpg" alt="友達のお気に入りが並ぶ、Faview のホームの画面" width="480" height="851">
 <footer><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="about.html">運営者情報</a></footer>
 </main>
 </body>

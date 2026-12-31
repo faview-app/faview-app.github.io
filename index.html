@@ -29,7 +29,8 @@ h1{margin:48px 0 0;font-size:40px;line-height:1.25;font-weight:800;letter-spacin
 .lead{margin:16px 0 0;font-size:14px;line-height:1.8;color:#57534E}
 .store{display:block;margin:24px 0 0;padding:16px 24px;border-radius:12px;background:#171717;color:#fff;font-weight:700;font-size:16px;text-align:center;text-decoration:none}
 .note{margin:8px 0 0;font-size:13px;color:#77746D;text-align:center}
-.shot{display:block;width:min(72vw,300px);height:auto;margin:24px auto 0}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -24px 0;padding:0 24px 8px}
+.shots img{flex:none;width:min(72vw,300px);height:auto;border-radius:12px;scroll-snap-align:center}
 footer{margin-top:auto;padding-top:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;font-size:13px}
 footer a{color:#77746D;text-decoration:none}
 </style>
@@ -39,14 +40,20 @@ footer a{color:#77746D;text-decoration:none}
 <p class="logo">faview<small>フェイビュー</small></p>
 <h1>お気に入りの、<br>モノやお店を共有。</h1>
 <ul class="points">
-<li><span aria-hidden="true">😍</span>主役は人じゃなくて、モノ</li>
+<li><span aria-hidden="true">😍</span>モノが主役のSNS</li>
 <li><span aria-hidden="true">🗺️</span>みんなの好きが、ひとつの地図に</li>
 <li><span aria-hidden="true">🎧</span>友達の好きを、その場で試せる</li>
 </ul>
-<p class="lead">知らない人の星5より、友達の「好き」。リピートしたいほど好きなお店やモノを、撮るか名前を打つだけで、友達とシェアしよう。</p>
+<p class="lead">知らない人の星5より、友達の「好き」。好きなお店やモノを、撮るか名前を打つだけで、友達とシェアしよう。</p>
 <a class="store" href="https://apps.apple.com/jp/app/id6820804638">App Store で見る</a>
 <p class="note">いまは招待制です。</p>
-<img class="shot" src="invite/img/shot03.jpg" alt="友達のお気に入りが並ぶ、Faview のホームの画面" width="480" height="851">
+<div class="shots">
+<img src="img/insta1.jpg" alt="モノが主役のSNS。友達のお気に入りが並ぶホームの画面" width="720" height="960">
+<img src="img/insta2.jpg" alt="お気に入りを友人と共有。ストーリーズの画面" width="720" height="960" loading="lazy">
+<img src="img/insta3.jpg" alt="みんなの好きをひとつに。お店の印が並ぶ地図の画面" width="720" height="960" loading="lazy">
+<img src="img/insta4.jpg" alt="友人の好きをすぐに試そう。曲を試し聴きする画面" width="720" height="960" loading="lazy">
+<img src="img/insta5.jpg" alt="撮るだけ、打つだけで追加。名前が合っているか確かめる画面" width="720" height="960" loading="lazy">
+</div>
 <footer><a href="support.html">サポート</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a><a href="about.html">運営者情報</a></footer>
 </main>
 </body>
